@@ -51,7 +51,7 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("readingTime", (content) => {
-    const words = (content || "").replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+    const words = (src || "").replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.ceil(words / 225));
   });
 
@@ -67,7 +67,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addCollection("posts", (collectionApi) => {
     const posts = collectionApi
-      .getFilteredByGlob("content/posts/**/*.{md,njk}")
+      .getFilteredByGlob("src/posts/**/*.{md,njk}")
       .filter((item) => item.data.published !== false)
       .sort((a, b) => a.date - b.date);
 
@@ -80,7 +80,7 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addCollection("postsDesc", (collectionApi) => {
-    return [...collectionApi.getFilteredByGlob("content/posts/**/*.{md,njk}")]
+    return [...collectionApi.getFilteredByGlob("src/posts/**/*.{md,njk}")]
       .filter((item) => item.data.published !== false)
       .sort((a, b) => b.date - a.date);
   });
@@ -112,9 +112,7 @@ export default function (eleventyConfig) {
     dataTemplateEngine: "njk",
     templateFormats: ["md", "njk", "html", "xml", "txt", "xsl"],
     dir: {
-      input: "content",
-      includes: "../_includes",
-      data: "../_data",
+      input: "src",
       output: "_site"
     }
   };

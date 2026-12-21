@@ -43,10 +43,10 @@ Output directory: `_site/`
 
 ## Content + Data
 
-- Site metadata lives in `_data/metadata.yml`
-- Templates use Nunjucks in `_includes/`
-- Content lives in `content/`
-- Posts live in `content/posts/`
+- Site metadata lives in `src/_data/metadata.yml`
+- Templates use Nunjucks in `src/_includes/`
+- Content lives in `src/`
+- Posts live in `src/posts/`
 
 `published: false` in front matter excludes posts from collections and feeds.
 
@@ -63,7 +63,7 @@ Output directory: `_site/`
 
 ## Search (Pagefind)
 
-- Search UI page source: `content/search.njk`
+- Search UI page source: `src/search.njk`
 - Search index is generated during `npm run build` via:
   - `pagefind --site _site --glob "**/*.html"`
 
